@@ -1,0 +1,87 @@
+/* Contact: keep the light registered to the 1800 x 680 horizon, including
+   the narrower crop. The sky and the image share a single moving plane. */
+#contact.closing {scroll-margin-top:-48px}
+.dawn-scene {
+    position:absolute;bottom:0;left:0;pointer-events:none;user-select:none;
+    width:100%;height:clamp(415px,35vw,565px);
+    translate:0 var(--sun-lift,0px);mix-blend-mode:screen;
+    mask-image:linear-gradient(transparent,#000 25%,#000 78%,transparent);
+}
+.dawn-scene .dawn {height:100%;object-fit:fill;translate:none;mix-blend-mode:normal}
+.dawn-scene:before {
+    content:"";position:absolute;inset:0;opacity:0;
+    background:radial-gradient(ellipse 200% 552% at 50% 601%,
+        #01040b 96%,#08172c 99.46%,#275d92 99.91%,#87cbf0 99.98%,#386c9a 100.05%,#102d50 100.45%,transparent 103%);
+}
+.dawn-source {
+    position:absolute;left:75.55%;top:53.4%;width:clamp(46px,5.1vw,90px);aspect-ratio:1;
+    transform:translate(-50%,-50%) rotate(7deg);
+}
+.dawn-disc {position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 49% 0)}
+.dawn-disc:before {
+    content:"";position:absolute;inset:0;border-radius:50%;transform:translateY(17%);
+    background:radial-gradient(circle at 50% 31%,#fff 28%,#fffbe6 41%,#ffcf80 69%);
+    box-shadow:0 0 9px 3px #fff3cc,0 0 30px 7px #ffba57;
+}
+.dawn-source:before,.dawn-source:after,.dawn-gem,.dawn-gem:before,.dawn-gem:after{
+    position:absolute;content:"";inset:-195%;pointer-events:none;
+}
+.dawn-source:before {
+    background:radial-gradient(circle,#fffbd4d9 4%,#ffc259ab 13%,#fe802644 29%,#ee621009 57%,transparent 71%);
+}
+.dawn-source:after {
+    inset:-50% -255%;
+    background:radial-gradient(ellipse 46% 1.15%,#fff 2%,#ffe4b9b8 24%,transparent 100%),
+        radial-gradient(ellipse 47% 7%,#ffb55487,transparent 100%);
+}
+.dawn-gem {
+    opacity:0;
+    background:radial-gradient(circle,#fff 4%,#fffde4dd 10%,#ffb45457 26%,transparent 62%);
+}
+.dawn-gem:before {
+    inset:0;transform:rotate(-26deg);
+    background:radial-gradient(ellipse 1% 42%,white,#ffe1ad91 32%,transparent 98%),
+        radial-gradient(ellipse 36% 1%,white,#ffd090a1 35%,transparent 99%);
+}
+.dawn-gem:after {
+    inset:-20% -30%;transform:rotate(-7deg);
+    background:radial-gradient(ellipse 50% .55%,white,#ffda98 27%,transparent),
+        radial-gradient(circle at 24% 40%,#ffc08b44,transparent 3%),
+        radial-gradient(circle at 14% 36%,#a7faff12 3.9%,#b4ffff26 4.1%,transparent 4.6%);
+}
+.dawn-pulse {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dawn-pulse path {fill:none;stroke-linecap:round;stroke-dasharray:13 110;opacity:0}
+.dawn-pulse .trail {stroke-width:6;stroke:#77eaff42}
+.dawn-pulse .ray {stroke-width:1.55;stroke:url(#sun-spectrum)}
+@media(max-width:800px){
+    #contact.closing {scroll-margin-top:-24px}
+    .dawn-scene {height:434px;width:1150px;left:calc(73% - 839.5px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+    .dawn-scene:before {opacity:1;transition:opacity .55s}
+    .dawn-scene .dawn {opacity:var(--twilight,0);transition:opacity .25s}
+    .dawn-source {opacity:0;transition:opacity .34s}
+    .dawn-disc:before {transform:translateY(56%);transition:transform .65s ease}
+    .sun-up .dawn-scene:before {opacity:0;transition:opacity .95s .52s}
+    .sun-up .dawn {opacity:1;transition:opacity 1.06s .48s}
+    .sun-up .dawn-source {opacity:1;transition:opacity .42s .62s}
+    .sun-up .dawn-disc:before {transform:translateY(17%);transition:transform 1.45s .68s cubic-bezier(.15,.55,.24,1)}
+    .sun-up .dawn-gem {animation:diamond-rise 1.18s .64s both}
+    .sun-up .dawn-pulse path {animation:send-light .72s .08s cubic-bezier(.3,.03,.62,.94) both}
+    .sun-up .button.primary {animation:contact-arrival 1.65s both}
+}
+@keyframes send-light {
+    0% {stroke-dashoffset:13;opacity:0}
+    12%,85% {opacity:1}
+    100% {stroke-dashoffset:-100;opacity:0}
+}
+@keyframes diamond-rise {
+    0% {opacity:0;transform:scale(.24)}
+    23% {opacity:1;transform:scale(.94)}
+    100% {opacity:0;transform:scale(1.42)}
+}
+@keyframes contact-arrival {
+    0% {box-shadow:0 0 38px #99ffff30}
+    17% {box-shadow:0 0 12px #cdffffab,0 0 42px #61e6ff80}
+    100% {box-shadow:0 0 26px #afffff50,0 0 48px #ffc47d21}
+}

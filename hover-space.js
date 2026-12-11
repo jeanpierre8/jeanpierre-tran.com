@@ -2,7 +2,7 @@
  const fine=matchMedia('(hover: hover) and (pointer: fine)');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const enabled=()=>fine.matches&&!reduced.matches;
- const configs=[['.hero','hero'],['.expertise-item','card'],['.exp-art','signal'],['.project-card','project']];
+ const configs=[['.expertise-item','card'],['.exp-art','signal'],['.project-card','project']];
  const targets=[];
  for(const [selector,kind] of configs){
   document.querySelectorAll(selector).forEach(el=>{

@@ -1,0 +1,222 @@
+/* Orbital arrival. The resting composition also works without script. */
+.hero-picture,.hero-shade,.hero-scene,.star-rush,.night,.station-rig,.sunrise,
+.sunrise::before,.sunrise::after,.sunrise i,.reflection,.reflection i,.station-beacon {
+    position:absolute;
+    pointer-events:none;
+}
+.hero-picture,.hero-shade,.night,.star-rush,.reflection {inset:0}
+.hero-picture {overflow:hidden;isolation:isolate;background:#060c17;container-type:size}
+.hero-scene {
+    /* Put the sunrise directly on the photographed horizon at all viewport ratios. */
+    --landscape:max(122cqw,238cqh);
+    width:var(--landscape);aspect-ratio:1280/533;
+    left:calc(86% - var(--landscape) * .77);
+    top:calc(55% - var(--landscape) * 273 / 1280);
+    transform-origin:77% 51.22%;
+    background:url(../planet-background-optimized.webp) 50% 50% / 100% 100% no-repeat;
+}
+.night {
+    background:radial-gradient(ellipse 32% 1.6% at 74% 31.5%,#8cdeff65,transparent 90%),
+        radial-gradient(ellipse 28% 35% at 74% 31.5%,#317aafab,#18467850 40%,transparent 100%),
+        linear-gradient(180deg,#050c18e8 0%,#030b16 65%);
+    opacity:0;
+}
+.hero-scene {mask-image:linear-gradient(transparent,#000 11%,#000 82%,transparent)}
+.hero-index {text-shadow:0 1px 3px #010811,0 0 4px #010811,0 0 11px #010811}
+.star-rush {width:100%;height:100%}
+.hero-shade {
+    z-index:1;
+    background:
+        linear-gradient(90deg,rgba(5,11,21,.93),rgba(6,14,25,.75) 31%,rgba(5,13,24,.23) 53%,transparent 73%),
+        linear-gradient(180deg,#050e1b70,transparent 23%,transparent 53%,#06102070 65%,#080f1cec 90%,#080f1c);
+}
+.sunrise {
+    left:77%;top:49.34%;width:min(52vw,820px);aspect-ratio:1;
+    translate:-50% -50%;rotate:-7deg;
+    background:radial-gradient(circle,#fff 0%,#fffef2 1.2%,#fff0c1f5 1.8%,#ffc587c7 3.5%,#ff8e4185 8%,#fa662c38 17%,transparent 38%),
+               radial-gradient(ellipse 42% 13%,#ffce99de,rgba(255,154,73,.26) 44%,transparent);
+}
+.sunrise::before,.sunrise::after,.sunrise i {content:"";inset:0}
+.sunrise::before {
+    background:radial-gradient(ellipse 50% 1.7%,white,#fff4d8e6 12%,#ffa8615e 42%,transparent 96%),
+               radial-gradient(ellipse 32% .25%,white 1%,#ffeed9c9 46%,transparent);
+}
+.sunrise::after {
+    background:radial-gradient(ellipse 24% .28%,#fff 2%,transparent 94%),
+               radial-gradient(ellipse 26% 3%,#fffde399,transparent);rotate:7deg;
+}
+.sunrise i {background:radial-gradient(circle at 23% 36%,#ffe1a524,transparent 4%),
+    radial-gradient(circle at 31% 40%,#ffb46526,transparent 1.3%),
+    radial-gradient(circle at 16% 32.5%,#9781ff1f,transparent 8%);rotate:8deg}
+.station-rig {
+    width:min(56vw,88svh);left:74%;top:31.5%;translate:-50% -50%;
+    transform-origin:50% 49%;aspect-ratio:1944/809;
+}
+.satellite {position:relative;width:100%;height:100%}
+.satellite img {width:100%;height:100%;display:block}
+.reflection {overflow:hidden;mask-size:100% 100%;mask-repeat:no-repeat;display:none}
+.reflection i {
+    width:100%;height:100%;top:0;left:0;opacity:0;
+    background:linear-gradient(108deg,transparent 22%,#ffa95640 36%,#ffe4b3ce 46%,white 48%,#ffde91aa 50%,#ffbc5c33 57%,transparent 72%);
+}
+.station-beacon {
+    width:clamp(6px,1vw,15px);aspect-ratio:1;translate:-50% -50%;
+    border-radius:50%;background:radial-gradient(circle,#fff 5%,#ffe0a6 15%,#ff9b3785 27%,transparent 69%);
+}
+.beacon-one {left:49.4%;top:6%}
+.beacon-two {left:14.5%;top:48.2%;animation-delay:-1.45s}
+.beacon-three {left:85%;top:28%;animation-delay:-.5s}
+.beacon-four {left:59.3%;top:73.5%;animation-delay:-2.2s}
+@media (prefers-reduced-motion:no-preference) {
+    .hero.in-orbit .satellite {animation:coast 9s ease-in-out infinite alternate}
+    .hero.in-orbit .station-beacon {animation-name:signal-light;animation-iteration-count:infinite;animation-duration:3.7s}
+    .hero.resting .satellite,.hero.resting .station-beacon {animation-play-state:paused}
+}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference) {
+    .hero:not(.launched) .night {animation:initial-sky 2s step-end}
+    .hero:not(.launched) .station-rig {animation:initial-distance 2s step-end}
+}
+@keyframes initial-sky {from {opacity:.96}}
+@keyframes initial-distance {from {transform:rotate(-12deg) scale(.13)}}
+@keyframes coast {
+    from {transform:translate3d(0,0,0)}
+    to {transform:translate3d(-.9%,-2%,0) rotate(.9deg)}
+}
+@keyframes signal-light {0%,38%,57%,100% {opacity:.18} 45% {opacity:1} 49% {opacity:.6}}
+@media(min-width:801px) {
+    .hero h1 {max-width:6.5em}
+}
+@media(min-width:801px) and (max-height:820px) {
+    .hero-inner {padding-top:clamp(105px,calc(100svh - 600px),180px)}
+    .hero h1 {font-size:clamp(58px,min(6.1vw,10.7svh),88px)}
+}
+@media(min-width:801px) and (max-width:1070px) {
+    .hero-inner>p {max-width:45vw}
+    .hero-shade {background:linear-gradient(90deg,#050b15ef,#060e19a8 42%,transparent 74%),
+        linear-gradient(180deg,#050e1b80,transparent 42%,#080f1c 91%)}
+}
+@media(max-width:800px) {
+    .hero.voyage-ready {min-height:clamp(785px,calc(520px + 59vw),955px)}
+    .hero .voyage-stage {min-height:inherit}
+    .hero-inner {padding-top:clamp(208px,calc(100px + 33vw),295px)}
+    .station-rig {width:min(75vw,420px);left:59%;top:clamp(141px,calc(82px + 17vw),189px)}
+    .hero-scene {
+        --landscape:max(285cqw,139cqh);
+        --horizon:min(318px,clamp(141px,82px + 17vw,189px) + min(15.6vw,87px) + 34px);
+        left:calc(83% - var(--landscape) * .825);
+        top:calc(var(--horizon) - var(--landscape) * 263 / 1280);
+        transform-origin:82.5% 49.35%;
+        background-image:url(../planet-background-mobile.webp);
+    }
+    .hero-shade {
+        background:linear-gradient(180deg,#0712224d,transparent 100px,transparent 178px,#060d190d 210px,#060d1973 290px,#070f1deb 520px,#080f1c 92%),
+            linear-gradient(90deg,#060d19ab,transparent 84%);
+    }
+    .sunrise {width:89vw;left:82.5%;top:47.47%}
+    .night {background:radial-gradient(ellipse 56% 1% at 59% var(--focus),#8cdeff65,transparent 90%),
+        radial-gradient(ellipse 60% 19% at 59% var(--focus),#317aafbf,#18467850 40%,transparent 100%),#050c18f5}
+}
+@media (max-width:360px) {
+    .hero.voyage-ready {min-height:812px}
+    .hero-inner>p {line-height:1.6}
+}
+@media (prefers-reduced-motion:reduce) {
+    .hero .star-rush,.hero .reflection,.hero .night {display:none!important}
+}
+
+/* Only the station accepts drag input. The title and actions remain selectable. */
+.hero-inner {pointer-events:none}
+.hero-inner > * {pointer-events:auto}
+.hero-inner > .eyebrow {width:fit-content}
+@media(min-width:801px) { .hero .hero-inner h1 {max-width:min(6.5em,41vw)} }
+.station-rig[role=slider] {
+    pointer-events:auto;
+    cursor:grab;user-select:none;-webkit-user-select:none;
+    -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
+    touch-action:pan-y pinch-zoom;
+}
+.station-rig.held {cursor:grabbing}
+.station-rig:focus {outline:0}
+.station-rig:focus-visible:not(.via-pointer) {outline:2px solid #a1e5eb;outline-offset:6px;border-radius:20%}
+.station-rig .satellite {pointer-events:none}
+.hero.in-orbit .held .satellite {animation-play-state:paused}
+.ship-volume,.ship-art {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ship-art img {-webkit-user-drag:none}
+.ship-volume {opacity:0}
+.in-volume .ship-volume {opacity:1}
+.in-volume .ship-art {opacity:0}
+.turn-hint {
+    position:absolute;display:flex;align-items:center;gap:8px;
+    left:27%;top:93%;transform:translate(-50%,4px);opacity:0;pointer-events:none;
+    font:10px/1.35 "Space Mono",monospace;color:#def7fa;white-space:nowrap;
+    letter-spacing:.035em;text-shadow:0 1px 5px #000;
+}
+.turn-hint svg {width:21px;height:16px;fill:none;stroke:#9edce4;stroke-width:1.55}
+@media(prefers-reduced-motion:no-preference) {
+    .ship-art,.ship-volume {transition:opacity .12s}
+    .turn-hint {transition:opacity .24s,transform .24s}
+}
+@media(hover:hover) and (pointer:fine) {
+    .hero.in-orbit .station-rig:hover:not(.held):not(.in-volume) .turn-hint {
+        opacity:1;transform:translate(-50%,0);
+    }
+}
+.station-rig:focus-visible:not(.via-pointer):not(.held):not(.in-volume) .turn-hint {opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px) {
+    .turn-hint {font-size:9px;left:25%;top:88%;gap:3px}
+}
+
+/* Keep the original JP wordmark and its exact footprint. Decorative paths
+   are divided at the two ends of the ellipse, behind and above the type. */
+.nav .logo-mark {position:relative;isolation:isolate}
+.nav .jp-j,.nav .jp-p {display:inline-block}
+.nav .logo-mark .jp-j {color:inherit;transform-origin:80% 56%}
+.nav .jp-p {transform-origin:14% 56%}
+.jp-trail,.jp-spark {position:absolute;pointer-events:none;opacity:0}
+.jp-trail {
+    left:calc(50% - 26px);top:calc(50% - 22px);
+    width:54px;height:46px;transform:rotate(-32deg);
+    fill:none;stroke:#9aeefa;stroke-linecap:round;overflow:visible;
+}
+.jp-rear {z-index:-1;clip-path:inset(-2px -2px 50% -2px)}
+.jp-front {z-index:1;clip-path:inset(50% -2px -2px -2px)}
+.jp-spark {width:23px;height:23px;left:calc(50% + 9.85px);top:calc(50% - 23.2px);z-index:2}
+@media (prefers-reduced-motion:no-preference) {
+    .nav .logo {--lap:2.55s}
+    .nav .logo.jp-again {--lap:1.75s}
+    .jp-live .jp-j {--enter-x:-4px;--roll:-13deg}
+    .jp-live .jp-p {--enter-x:4px;--roll:13deg}
+    .jp-live .jp-j,.jp-live .jp-p {animation:jp-lock var(--lap) both}
+    .jp-live .jp-trail {animation:jp-light var(--lap) both}
+    .jp-live .jp-tail {animation:jp-orbit var(--lap) linear both}
+    .jp-live .jp-spark {animation:jp-flash var(--lap) both}
+    .jp-live .logo-name {animation:jp-name var(--lap) both}
+}
+@keyframes jp-lock {
+    0% {transform:none;opacity:1}
+    8% {transform:translateX(var(--enter-x)) rotate(var(--roll)) scale(.86);opacity:.84}
+    20% {transform:translateX(0) rotate(0) scale(1.055);opacity:1}
+    29%,72% {transform:none;text-shadow:0 0 transparent}
+    80% {text-shadow:0 0 6px #9eeeffad;transform:scale(1.045)}
+    94%,100% {transform:none;text-shadow:0 0 transparent}
+}
+@keyframes jp-orbit {
+    0%,12% {stroke-dashoffset:0;animation-timing-function:cubic-bezier(.36,.03,.24,1)}
+    84%,100% {stroke-dashoffset:-1000}
+}
+@keyframes jp-light {
+    0%,11% {opacity:0}
+    21%,75% {opacity:1}
+    86%,100% {opacity:0}
+}
+@keyframes jp-flash {
+    0%,9% {opacity:0;transform:scale(.18) rotate(-35deg)}
+    16% {opacity:.85;transform:scale(.58) rotate(0)}
+    26%,71% {opacity:0;transform:scale(.16) rotate(0)}
+    81% {opacity:1;transform:scale(1.04) rotate(90deg)}
+    100% {opacity:0;transform:scale(.12) rotate(135deg)}
+}
+@keyframes jp-name {
+    0%,75%,100% {color:inherit;text-shadow:none}
+    84% {color:#fff;text-shadow:0 0 5px #a5f2ff99}
+}

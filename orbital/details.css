@@ -1,0 +1,97 @@
+html{scroll-padding-top:94px}
+.detail-page{padding-top:86px}
+.detail-page main{overflow-x:clip}
+.detail-page .detail-header{
+   position:fixed;inset:clamp(10px,2vh,20px) 4.5% auto;
+   min-height:0;height:clamp(58px,7.6vh,68px);z-index:30;
+   padding:0 max(18px,1.5vw);
+   border-radius:20px;border:1px solid #a2dcfa38;
+   background:linear-gradient(112deg,#102338db,#071324eb 38%,#0a1a2de0);
+   box-shadow:inset 0 1px #e2fbff0a,0 8px 26px #00091540;
+   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+}
+.detail-header .logo,.detail-header nav a{position:relative;display:flex;align-items:center;min-height:44px}
+.detail-header nav a:is([data-projects],[data-journey]){color:#b4f7ff}
+.detail-header nav a:is([data-projects],[data-journey]):after{
+   content:"";position:absolute;bottom:2px;left:calc(50% - 13px);width:26px;height:2px;
+   background:#aef7ff;box-shadow:0 0 6px #68eaff9c,0 0 15px #35e0fb66
+}
+.detail-header .detail-lang{border-radius:11px;white-space:nowrap;min-height:36px}
+.detail-header:after{
+   content:"";position:absolute;bottom:-1px;left:20px;right:20px;height:2px;
+   background:linear-gradient(90deg,#3a84cc,#56cfeb 78%,#b5fffc);
+   transform-origin:left;transform:scaleX(var(--read,0));pointer-events:none
+}
+@media(max-width:800px){
+   html{scroll-padding-top:76px}
+   .detail-page .detail-header{inset:9px 3% auto;height:56px;padding:0 10px 0 18px;border-radius:17px;gap:7px}
+   .detail-page{padding-top:72px}
+   .detail-header .detail-nav{gap:12px}
+   .detail-header .detail-lang{padding:9px 8px}
+}
+@media(max-width:480px){
+   .detail-header nav .detail-home{display:none}
+}
+
+/* Keep the original JP wordmark and its exact footprint. Decorative paths
+   are divided at the two ends of the ellipse, behind and above the type. */
+.detail-header .logo-mark {position:relative;isolation:isolate}
+.detail-header .jp-j,.detail-header .jp-p {display:inline-block}
+.detail-header .logo-mark .jp-j {color:inherit;transform-origin:80% 56%}
+.detail-header .jp-p {transform-origin:14% 56%}
+.jp-trail,.jp-spark {position:absolute;pointer-events:none;opacity:0}
+.jp-trail {
+    left:calc(50% - 26px);top:calc(50% - 22px);
+    width:54px;height:46px;transform:rotate(-32deg);
+    fill:none;stroke:#9aeefa;stroke-linecap:round;overflow:visible;
+}
+.jp-rear {z-index:-1;clip-path:inset(-2px -2px 50% -2px)}
+.jp-front {z-index:1;clip-path:inset(50% -2px -2px -2px)}
+.jp-spark {width:23px;height:23px;left:calc(50% + 9.85px);top:calc(50% - 23.2px);z-index:2}
+@media (prefers-reduced-motion:no-preference) {
+    .detail-header .logo {--lap:2.55s}
+    .detail-header .logo.jp-again {--lap:1.75s}
+    .jp-live .jp-j {--enter-x:-4px;--roll:-13deg}
+    .jp-live .jp-p {--enter-x:4px;--roll:13deg}
+    .jp-live .jp-j,.jp-live .jp-p {animation:jp-lock var(--lap) both}
+    .jp-live .jp-trail {animation:jp-light var(--lap) both}
+    .jp-live .jp-tail {animation:jp-orbit var(--lap) linear both}
+    .jp-live .jp-spark {animation:jp-flash var(--lap) both}
+    .jp-live .logo-name {animation:jp-name var(--lap) both}
+}
+@keyframes jp-lock {
+    0% {transform:none;opacity:1}
+    8% {transform:translateX(var(--enter-x)) rotate(var(--roll)) scale(.86);opacity:.84}
+    20% {transform:translateX(0) rotate(0) scale(1.055);opacity:1}
+    29%,72% {transform:none;text-shadow:0 0 transparent}
+    80% {text-shadow:0 0 6px #9eeeffad;transform:scale(1.045)}
+    94%,100% {transform:none;text-shadow:0 0 transparent}
+}
+@keyframes jp-orbit {
+    0%,12% {stroke-dashoffset:0;animation-timing-function:cubic-bezier(.36,.03,.24,1)}
+    84%,100% {stroke-dashoffset:-1000}
+}
+@keyframes jp-light {
+    0%,11% {opacity:0}
+    21%,75% {opacity:1}
+    86%,100% {opacity:0}
+}
+@keyframes jp-flash {
+    0%,9% {opacity:0;transform:scale(.18) rotate(-35deg)}
+    16% {opacity:.85;transform:scale(.58) rotate(0)}
+    26%,71% {opacity:0;transform:scale(.16) rotate(0)}
+    81% {opacity:1;transform:scale(1.04) rotate(90deg)}
+    100% {opacity:0;transform:scale(.12) rotate(135deg)}
+}
+@keyframes jp-name {
+    0%,75%,100% {color:inherit;text-shadow:none}
+    84% {color:#fff;text-shadow:0 0 5px #a5f2ff99}
+}
+
+
+@media(prefers-reduced-motion:no-preference) {
+    @view-transition {navigation:auto}
+    ::view-transition-old(root) {animation-duration:.2s}
+    ::view-transition-new(root) {animation:voy-enter .25s ease-out both}
+    @keyframes voy-enter {from {opacity:0;transform:translateY(6px)}}
+}

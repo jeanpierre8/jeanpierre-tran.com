@@ -4,8 +4,9 @@ Mis en place le 18/11/2026 (review + PR `review-impl-t_b7321755`).
 
 ## Structure
 
-- **Sources CSS/JS** : fichiers à la racine (`style.css`, `script.js`, etc.), éditables normalement.
-- **Bundles** : `assets/home.css|js`, `assets/detail.css|js`, `assets/media.css|js` — générés et minifiés (csso/terser), référencés par les 4 pages HTML. Le build réécrit automatiquement les `url()` relatifs en `../` (les bundles vivent dans `assets/`).
+- **Accueil** — Le dossier `orbital/` regroupe les styles de base, l’arrivée du vaisseau, la navigation, le trajet et le lever de soleil. Le fichier `orbital/journey.js` pilote le fil et son arrivée dans la rubrique Contact. Les scripts de langue, de menu et de contact restent à la racine. Le script de construction indique la liste exacte des modules actifs.
+- **Autres pages** — Les sources historiques à la racine sont complétées par `orbital/details.css` et `orbital/details.js`. Les fichiers `assets/veil.webp`, `assets/atlas.webp` et `assets/dawn.webp` sont des images sources à conserver.
+- **Bundles** — Les trois paires CSS et JS dans `assets/` sont générées avec csso et terser pour les bases, puis les modules de `orbital/` sont ajoutés tels quels pour préserver le GLSL et les animations. Les URL de ces modules sont relatives à `assets/`.
 - **Polices** : `fonts/fonts.css` + woff2 auto-hébergés (subsets latin + latin-ext, `font-display: swap`). Plus aucun appel à Google Fonts.
 - **Images héros** : `station-480/800/960/1200.webp` + `station-optimized.webp` (1944w), servies via `srcset`/`sizes`.
 
@@ -14,7 +15,8 @@ Mis en place le 18/11/2026 (review + PR `review-impl-t_b7321755`).
 1. Éditer les fichiers sources CSS/JS.
 2. Régénérer les bundles : `./build-bundles.sh`
 3. Bumper le cache-busting dans les HTML : `assets/home.css?v=1` → `?v=2` (idem JS).
-4. Commit + push sur `main` → GitHub Pages redéploie automatiquement.
+4. Vérifier sur mobile et ordinateur avec `python3 -m http.server 8000`. Tester le glisser-déposer, le changement de langue, la navigation et la fin de page avec et sans réduction des animations.
+5. Commit + push sur `main` → GitHub Pages redéploie automatiquement.
 
 Ne jamais éditer directement `assets/*.css|js` : ils sont écrasés par le build.
 
