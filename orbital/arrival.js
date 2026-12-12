@@ -371,6 +371,9 @@
     pane.addEventListener('webglcontextrestored',()=>{
         render=undefined;if(active)request();
     });
+    // Share the renderer with the small station when Projects enters view.
+    const dock=document.querySelector('.dock-window');
+    if(dock)dock.makeShip=makeShip;
     /* Build the rotating station only after an interaction. All dimensions below
    are in a local coordinate system calibrated to the 1200 px station artwork. */
 function makeShip(pane, image) {

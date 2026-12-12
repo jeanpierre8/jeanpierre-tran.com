@@ -1,0 +1,129 @@
+.dock-window img{aspect-ratio:1200/499}
+.star-bridge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.star-bridge path{stroke:#d7ffff;fill:none;stroke-dasharray:20 122;stroke-linecap:round;filter:drop-shadow(0 0 4px #66d6ff);animation:star-to-card .64s .09s cubic-bezier(.44,.07,.63,1) both}
+.star-bridge path:first-child{stroke:#5be6ff57}
+.star-bridge path:last-child{stroke:white;stroke-dasharray:.28 142;--lead:0;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 5px #52ebff)}
+#top .expertise-item.starlit{border-color:#9ffbffbd;box-shadow:inset 0 0 26px #8befff17,0 -4px 16px #61dcff10}
+.signal-hit{position:absolute;top:0;width:74%;height:68px;pointer-events:none;opacity:0;translate:-50% -50%;background:radial-gradient(ellipse 20% 5%,white,#b7fcff99 35%,transparent),radial-gradient(ellipse 48% 49%,#6cedff70,transparent)}
+@keyframes star-to-card{
+  0%{opacity:0;stroke-dashoffset:var(--lead,20)}
+  12%,85%{opacity:1}
+  100%{opacity:0;stroke-dashoffset:-100}
+}
+@media(prefers-reduced-motion:no-preference){
+  .thread .lit .beacon-halo{animation:landfall 1.15s ease-out}
+  .thread .lit .planet{animation:planet-lightning .96s ease-out}
+  .thread .lit .beacon-wave{
+    stroke:var(--tone);stroke-width:1.1;vector-effect:non-scaling-stroke;
+    transform-origin:0 0;animation:radio-wave 1.16s cubic-bezier(.19,.62,.22,1);
+  }
+  @keyframes landfall{0%,100%{opacity:0}15%{opacity:.8}45%{opacity:.37}}
+  @keyframes radio-wave{
+    0%{transform:scale(.88);opacity:0}
+    10%{opacity:1}
+    100%{transform:scale(2.65);opacity:0}
+  }
+  @keyframes planet-lightning{
+    0%,100%{filter:none}
+    22%{filter:brightness(1.71) drop-shadow(0 0 5px var(--tone))}
+  }
+}
+
+.harbor{position:absolute;width:93%;aspect-ratio:1200/499;left:3.5%;top:50%;translate:0 -50%;rotate:-6deg;z-index:2;opacity:0;pointer-events:none}
+.harbor canvas,.harbor .berths{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.harbor canvas{filter:brightness(1.28) saturate(1.12)}
+.harbor .berths{overflow:visible}
+.dock-window img{transition:opacity .32s}
+.dock-window.rendering img{opacity:0}
+.harbor.flying{opacity:1;transition:opacity .36s}
+@media(prefers-reduced-motion:reduce){
+  .harbor{display:none}
+  .dock-window img,.dock-window.rendering img{opacity:1;transition:none}
+}
+
+/* One short query on the existing decorative Media Indexer console. */
+@media(prefers-reduced-motion:no-preference){
+  .indexing .personal-project-visual{overflow:hidden}
+  .mi-ready :is(.personal-project-visual,.sat-screen):before,
+  .indexing :is(.personal-project-visual,.sat-screen):after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  }
+  .mi-ready :is(.personal-project-visual,.sat-screen):before{background:#030b17;opacity:.88;border-radius:inherit}
+  .indexing :is(.personal-project-visual,.sat-screen):before{animation:mi-power .66s .14s both}
+  .indexing :is(.personal-project-visual,.sat-screen):after{
+    height:38%;opacity:0;
+    background:
+      radial-gradient(ellipse 66% 4% at 50% 81%,#fff,#92faffaa 39%,transparent),
+      linear-gradient(transparent,#33e6ff10 33%,#34e6ff38 68%,#5bf6ff73 79%,#d1ffff 81%,#47dfff42 83%,transparent);
+    animation:mi-scan 1.48s 1.14s ease-in-out;
+  }
+  .indexing .sat-screen:before{animation-delay:0s}
+  .indexing .sat-screen:after{animation-duration:1s;animation-delay:.31s}
+  .indexing .sat-screen:last-child:after{animation-delay:.43s}
+  .indexing .sat-screen path:nth-last-of-type(2){
+    stroke-dasharray:180;animation:mi-signal 1.6s .45s backwards;
+  }
+  .indexing .personal-project-search i{
+    width:auto;height:auto;background:none;font:600 12px/1.35 monospace;color:#c1faff;
+  }
+  .indexing .personal-project-search i:after{
+    content:"STATION";display:block;width:7ch;overflow:hidden;box-sizing:content-box;
+    animation:mi-type .63s .67s steps(7) both,mi-caret .95s .5s;
+  }
+  .indexing .personal-project-tiles i{
+    animation:mi-sort .86s 2.43s cubic-bezier(.58,.04,.22,1) both;
+  }
+  .indexing .personal-project-tiles i:nth-child(1){--mi-y:calc(100% + 8px)}
+  .indexing .personal-project-tiles i:nth-child(2){--mi-x:calc(-100% - 8px);--mi-hit:1}
+  .indexing .personal-project-tiles i:nth-child(3){--mi-x:calc(100% + 8px)}
+  .indexing .personal-project-tiles i:nth-child(4){--mi-y:calc(-100% - 8px)}
+  .indexing .personal-project-tiles i:nth-child(2):before{
+    content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid #87faff;
+    box-shadow:0 0 11px #4fc4ff52,inset 0 0 14px #33dff73a;
+    animation:mi-found 1.76s 1.99s both;
+  }
+}
+@keyframes mi-power{
+  0%{opacity:.88}
+  55%{opacity:.17}
+  100%{opacity:0}
+}
+@keyframes mi-scan{
+  0%{opacity:0;transform:translateY(-85%)}
+  15%,82%{opacity:.96}
+  100%{opacity:0;transform:translateY(200%)}
+}
+@keyframes mi-signal{
+  from{stroke-dashoffset:180}to{stroke-dashoffset:0}
+}
+@keyframes mi-type{from{width:0}}
+@keyframes mi-caret{0%,85%{box-shadow:2px 0 #91eeff}}
+@keyframes mi-sort{
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(calc(var(--mi-x,0px) / 2),calc(var(--mi-y,0px) / 2)) scale(.5)}
+  100%{opacity:var(--mi-hit,.64);transform:translate(var(--mi-x,0),var(--mi-y,0)) scale(1)}
+}
+@keyframes mi-found{
+  0%{opacity:0}
+  12%,67%{opacity:1}
+  80%{opacity:1;transform:scale(1.05)}
+  100%{opacity:.88;transform:scale(1)}
+}
+
+.polar {
+  position:absolute;inset:0 auto auto 0;width:100%;height:66%;
+  pointer-events:none;mix-blend-mode:screen;transition:opacity .55s;
+  mask-image:linear-gradient(90deg,black 21%,#0003 44%,#0003 57%,black 79%);
+}
+.sun-up .polar {opacity:0;transition:opacity 1.2s .35s}
+@media(max-width:800px){.polar{mask-image:linear-gradient(#0002 18%,#000 68%)}}
+@media(prefers-reduced-motion:reduce){.polar{display:none}}
+
+.jp-jump{
+  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1000;
+  background:
+    radial-gradient(ellipse 32% .18% at 50% 46%,#eeffffcc,#6ddcff39 50%,transparent),
+    radial-gradient(ellipse 28% 2.4% at 50% 46%,#8beeff92,#1ca9f51f 55%,transparent),
+    radial-gradient(ellipse closest-side at 50% 46%,#e0fffe 0%,#53d4ed 1%,#076399 5%,#11376c 15%,#091d42 40%,#030f22 76%,#020817 115%,#010611 160%);
+}
+html.jp-in-transit{scroll-behavior:auto}

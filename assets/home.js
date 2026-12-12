@@ -372,6 +372,9 @@
     pane.addEventListener('webglcontextrestored',()=>{
         render=undefined;if(active)request();
     });
+    // Share the renderer with the small station when Projects enters view.
+    const dock=document.querySelector('.dock-window');
+    if(dock)dock.makeShip=makeShip;
     /* Build the rotating station only after an interaction. All dimensions below
    are in a local coordinate system calibrated to the 1200 px station artwork. */
 function makeShip(pane, image) {
@@ -694,6 +697,20 @@ function makeShip(pane, image) {
   const skills=$('#expertise'), career=$('#parcours'), projects=$('#projets-personnels'), contact=$('#contact');
   const sections=[skills,career,projects,contact],reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const original=$('.ship-art img');
+  // Leave the opening image and the no-motion version free of extra requests.
+  function panorama(){
+    if(reduced.matches || !(scrollY>0 || location.hash && location.hash!=='#top'))return;
+    removeEventListener('scroll',panorama);
+    reduced.removeEventListener?.('change',panorama);
+    const css=document.createElement('link'), effects=document.createElement('script');
+    css.rel='stylesheet';css.href='orbital/panorama.css?v=1';
+    effects.src='orbital/panorama.js?v=1';
+    document.head.append(css,effects);
+  }
+  addEventListener('scroll',panorama,{passive:true});
+  reduced.addEventListener?.('change',panorama);
+  panorama();
+
 /* Activated only as the visitor approaches the illustrated sections. */
 ;(() => {
   const sky=document.querySelector('.sky-map');
@@ -865,6 +882,7 @@ function makeShip(pane, image) {
   const icons=svg(rail,'g',{}),pin=svg(rail,'g',{});
   svg(pin,'circle',{r:16,fill:'url(#journey-light)'});
   svg(pin,'circle',{r:2.9,class:'ping'});
+  const beacons=[];
   const planets=['#65ceef','#db9067','#cebd8b','#99c3da','#a48df9'];
   planets.forEach((color,i)=>{
     const g=svg(defs,'radialGradient',{id:'jp-world-'+i,cx:'.78',cy:'.21',r:'.8'});
@@ -924,7 +942,7 @@ function makeShip(pane, image) {
     skills.style.setProperty('--map-top',(mapTop.y+mapTop.h-skills.offsetTop+8)+'px');
     career.style.setProperty('--planet-top',(planetTop.y+planetTop.h-career.offsetTop+2)+'px');
     rail.style.top=first+'px';rail.setAttribute('width',width);rail.setAttribute('height',height);
-    icons.replaceChildren();
+    icons.replaceChildren();beacons.length=0;
     let x=width*.47,y=0,d='M'+x+' 0';
     table=[{x,y}];
     svg(icons,'circle',{cx:x,cy:y,r:3,class:'stop'});
@@ -960,6 +978,10 @@ function makeShip(pane, image) {
       bend(target,row.y-first+(small?31:52));
       const size=(small?10:17)*[1.09,.77,1.04,.7,.95][i];
       const group=svg(icons,'g',{transform:'translate('+x+','+y+')'});
+      beacons.push({group,y});
+      group.style.setProperty('--tone',planets[i]);
+      svg(group,'circle',{class:'beacon-halo',r:size*2.35,opacity:0,fill:'url(#journey-light)'});
+      svg(group,'circle',{class:'beacon-wave',r:size+2,opacity:0,fill:'none'});
       svg(group,'circle',{r:size+4,class:'orbit',opacity:'.36'});
       svg(group,'circle',{class:'planet',r:size,fill:'url(#jp-world-'+i+')'});
       if(i===2 || i===4)svg(group,'ellipse',{class:'orbit',rx:size*1.6,ry:size*.34,transform:'rotate(-19)'});
@@ -986,6 +1008,16 @@ function makeShip(pane, image) {
     const q=reduced.matches||gap===0?end:Math.max(0,desired+(end-desired)*final);
     if(scrollY+screen>anchor-100 || sunlit || reduced.matches)illuminate(remaining);
     if(previous===q)return;
+    // Pulse on contact with a marker. Skip long jumps and layout changes.
+    for(const mark of beacons){
+      if(previous<0 || Math.abs(q-previous)>screen*.6 || reduced.matches){
+        mark.group.classList.remove('lit');
+      }else if(previous<mark.y && q>=mark.y){
+        mark.group.classList.add('lit');
+      }else if(q<mark.y-12){
+        mark.group.classList.remove('lit');
+      }
+    }
     previous=q;
     if(scrollY<=career.offsetTop || reduced.matches){
       const progress=chartPos.map(p=>reduced.matches?1:Math.max(0,Math.min(1,(scrollY+.93*screen-p.y)/(.36*screen+p.h))));
