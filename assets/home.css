@@ -457,6 +457,115 @@ html {scroll-padding-top:96px}
     @keyframes voy-enter {from {opacity:0;transform:translateY(6px)}}
 }
 
+/* Stars retain their original positions and links when motion is disabled. */
+.sky-map .tracing,.sky-map .nova,.sky-map .starlight{display:none}
+.sky-map .tracing path,.sky-map .starlight{vector-effect:none;stroke-linecap:round}
+.sky-map .tracing path{stroke-dasharray:1;stroke-width:1.04}
+.sky-map .starlight{stroke-dasharray:7 107;stroke:#e0ffff;stroke-width:1.95}
+.sky-map .ray-star{fill:#fff;stroke:none}
+.sky-map .nova{transform-origin:0 0}
+#parcours:after{background-color:#07121fc9;mask-image:linear-gradient(transparent,#000 7%,#000 54%,transparent 98%)}
+#parcours .section-inner{position:relative;z-index:1}
+.atlas-stage{
+  position:absolute;pointer-events:none;user-select:none;isolation:isolate;mix-blend-mode:screen;
+  top:clamp(35px,3vw,60px);left:45.5%;width:min(54%,880px);
+  aspect-ratio:1080/620;translate:0 var(--ip-shift-reverse,0px);
+}
+.atlas-stage .atlas{left:0;top:0;width:100%;height:100%;translate:none;z-index:4}
+.small-world{
+  position:absolute;left:51%;top:49%;height:auto;aspect-ratio:1;border-radius:50%;
+  box-shadow:1px -1px 5px #b8d5fa21;pointer-events:none;
+}
+.small-world.a{width:6.73%;transform:translate(-530%,-185%) scale(.91)}
+.small-world.b{width:4.46%;transform:translate(740%,259%) scale(1.09);z-index:8}
+.small-world.c{width:3.21%;transform:translate(-1314%,589%) scale(1.09);z-index:9}
+/* Cut the far side of the orbits from the silhouette of the sphere and rings. */
+.atlas-stage:before,.atlas-stage:after{
+  content:"";position:absolute;left:51%;top:49%;translate:-50% -50%;
+  background:#000;z-index:3;border-radius:50%;
+}
+.atlas-stage:before{width:39.6%;aspect-ratio:1}
+.atlas-stage:after{
+  width:91%;aspect-ratio:1/.212;rotate:-15.64deg;
+  mask-image:radial-gradient(closest-side,transparent 50%,#000c 63%,#000b 79%,transparent 80%,#000d 84%,transparent 100%);
+}
+.ring-shine{position:absolute;inset:0;width:100%;height:100%;z-index:5;overflow:visible;opacity:0}
+.ring-shine path{fill:none;stroke-linecap:round;stroke-dasharray:12 110;stroke:#ffe7c2d6;stroke-width:2}
+.ring-shine path:first-child{stroke-width:14;stroke:#f3c68d34}
+.ring-shine path:last-child{stroke-width:1.7;stroke:#fffde8db;stroke-dasharray:4 110}
+.planet-light{
+  position:absolute;left:64.46%;top:23.96%;width:40%;aspect-ratio:1;translate:-50% -50%;
+  z-index:6;opacity:0;
+  background:radial-gradient(circle,#fff 0%,#fffbdd 1%,#ffcc9366 6%,#ffbc7736 12%,#ffc77310 30%,transparent 64%);
+}
+.planet-light:before,.planet-light:after{content:"";position:absolute;inset:0}
+.planet-light:before{background:radial-gradient(ellipse 42% .55%,#fff,#ffdaa18c 39%,transparent),radial-gradient(ellipse 40% 4%,#ffe4bf9e,transparent)}
+.planet-light:after{
+  background:radial-gradient(ellipse .65% 19%,white,#ffdeb383 51%,transparent),
+    radial-gradient(ellipse 22% .59%,white,#ffe5b791 51%,transparent);
+  rotate:41deg;
+}
+@media(min-width:801px) and (max-width:1050px){.atlas-stage{width:55%;top:46px}}
+@media(max-width:800px){
+  .atlas-stage{top:var(--planet-top,370px);width:min(93%,560px);left:auto;right:4%;translate:none}
+  .sky-map .tracing path{stroke-width:1.5}
+  .sky-map .starlight{stroke-width:2.55}
+}
+@media(prefers-reduced-motion:no-preference){
+  #expertise:not(.passage-active) .survey>g:first-child{opacity:0}
+  #expertise:not(.passage-active) .survey>.nodes{opacity:.26}
+  .passage-active .veil{animation:mist-drift 19s ease-in-out infinite alternate;transform-origin:74% 44%}
+  .passage-active .mapped>g:first-child{display:none}
+  .passage-active .sky-map .tracing,.passage-active .sky-map .nova,.passage-active .sky-map .starlight{display:inline}
+  .passage-active .tracing path{animation:connect-stars var(--span) var(--when) linear both}
+  .passage-active .sky-map .nodes circle{animation:stellar-ignition .56s ease-out var(--when) both;transform-box:fill-box;transform-origin:center}
+  .passage-active .sky-map .nova{animation:light-burst .79s var(--when) both}
+  .passage-active .sky-map .bright{
+    animation:light-burst .91s var(--when) both,star-breath 5.7s calc(2s + var(--when) + var(--pause)) infinite ease-in-out;
+  }
+  .passage-active .sky-map .starlight{animation:shooting-light 7s var(--delay) linear infinite both}
+  .passage-active .planet-light{animation:daybreak 8.6s ease-in-out infinite}
+  .passage-active .ring-shine{animation:ring-sweep 8.6s cubic-bezier(.49,.05,.43,.98) infinite}
+}
+@keyframes mist-drift{
+  from{transform:scale(1.015)}
+  to{transform:translate(-1.6%,2.4%) scale(1.13)}
+}
+@keyframes connect-stars{
+  0%{stroke-dashoffset:1;stroke:#ebffff;opacity:0}
+  5%{opacity:1}
+  100%{stroke-dashoffset:0}
+}
+@keyframes stellar-ignition{
+  0%{opacity:.23;transform:scale(.62)}
+  24%{opacity:1;transform:scale(1.55)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes light-burst{
+  0%,100%{opacity:0;transform:scale(.25)}
+  19%{opacity:1;transform:scale(1.02)}
+  62%{opacity:.32;transform:scale(.69)}
+}
+@keyframes star-breath{
+  0%,8%,39%,100%{opacity:0;transform:scale(.44)}
+  21%{opacity:.84;transform:scale(.85)}
+}
+@keyframes shooting-light{
+  0%{stroke-dashoffset:7;opacity:0}
+  3%,20%{opacity:.93}
+  25%,100%{stroke-dashoffset:-100;opacity:0}
+}
+@keyframes daybreak{
+  0%,49%,100%{opacity:0;transform:scale(.67)}
+  14%{opacity:.93;transform:scale(1.07)}
+  24%{opacity:.52;transform:scale(.9)}
+}
+@keyframes ring-sweep{
+  0%,9%{opacity:0;stroke-dashoffset:12}
+  15%,31%{opacity:1}
+  40%,100%{opacity:0;stroke-dashoffset:-100}
+}
+
 /* Contact: keep the light registered to the 1800 x 680 horizon, including
    the narrower crop. The sky and the image share a single moving plane. */
 #contact.closing {scroll-margin-top:-48px}

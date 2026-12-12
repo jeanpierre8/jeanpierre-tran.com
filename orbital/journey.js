@@ -10,6 +10,132 @@
   const skills=$('#expertise'), career=$('#parcours'), projects=$('#projets-personnels'), contact=$('#contact');
   const sections=[skills,career,projects,contact],reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const original=$('.ship-art img');
+/* Activated only as the visitor approaches the illustrated sections. */
+;(() => {
+  const sky=document.querySelector('.sky-map');
+  const world=document.querySelector('.atlas-stage');
+  if(!sky||!world||!('IntersectionObserver' in window)||!Element.prototype.animate)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const ns='http://www.w3.org/2000/svg';
+  function make(parent,type,attrs){
+    const e=document.createElementNS(ns,type);
+    for(const k in attrs)e.setAttribute(k,attrs[k]);
+    parent.append(e);
+    return e;
+  }
+  function stars(){
+    const links=sky.firstElementChild, dots=sky.querySelector('.nodes');
+    const points=Array.from(dots.children,c=>[+c.getAttribute('cx'),+c.getAttribute('cy')]);
+    const edges=[];
+    for(const path of links.children){
+      const ids=path.getAttribute('d').split(/[ML]/).slice(1).map(pair=>{
+        const [x,y]=pair.split(' ').map(Number);
+        return points.findIndex(p=>p[0]===x&&p[1]===y);
+      });
+      for(let j=1;j<ids.length;j++){
+        const a=ids[j-1],b=ids[j];
+        const d=Math.hypot(points[a][0]-points[b][0],points[a][1]-points[b][1]);
+        edges.push([a,b,d]);
+      }
+    }
+    // Light branches at each connection, taking the shortest route to a star.
+    const arrival=points.map(()=>Infinity);arrival[0]=0;
+    for(let i=1;i<points.length;i++){
+      for(const [a,b,d] of edges){
+        arrival[b]=Math.min(arrival[b],arrival[a]+d);
+        arrival[a]=Math.min(arrival[a],arrival[b]+d);
+      }
+    }
+    const speed=2.38/Math.max(...arrival);
+    const defs=make(sky,'defs',{});
+    const halo=make(defs,'radialGradient',{id:'stellar-halo'});
+    for(const [offset,c] of [[0,'#ffffff'],['10%','#d2ffffe5'],['32%','#54ecffa0'],['100%','#29c2ff00']])
+      make(halo,'stop',{offset,'stop-color':c});
+    const rays=make(sky,'g',{class:'tracing'});
+    sky.insertBefore(rays,dots);
+    for(let [a,b,d] of edges){
+      if(arrival[a]>arrival[b])[a,b]=[b,a];
+      const p=make(rays,'path',{d:'M'+points[a]+'L'+points[b],pathLength:1});
+      p.style.setProperty('--when',(.12+arrival[a]*speed).toFixed(3)+'s');
+      p.style.setProperty('--span',(d*speed).toFixed(3)+'s');
+    }
+    for(const [i,[x,y]] of points.entries()){
+      const star=dots.children[i],at=(.12+arrival[i]*speed).toFixed(3)+'s';
+      const size=+star.getAttribute('r');
+      star.style.setProperty('--when',at);
+      const group=make(sky,'g',{transform:'translate('+x+' '+y+')'});
+      const glint=make(group,'g',{class:'nova'});
+      glint.style.setProperty('--when',at);
+      make(glint,'circle',{r:size*6.9,style:'fill:url(#stellar-halo)'});
+      if(size>=2.4){
+        make(glint,'path',{d:'M0 -19 Q1 -1 16 0 Q1 1 0 19 Q-1 1 -16 0 Q-1 -1 0 -19',class:'ray-star'});
+        glint.style.setProperty('--pause',(.68+size*.22).toFixed(3)+'s');
+        glint.classList.add('bright');
+      }
+    }
+    for(const i of [0,1,2]){
+      const ray=make(sky,'path',{d:links.children[i].getAttribute('d'),class:'starlight',pathLength:100});
+      ray.style.setProperty('--delay',[3.5,4.24,5.08][i]+'s');
+    }
+    sky.classList.add('mapped');
+    return [];
+  }
+  function satellites(){
+    // Circular Kepler orbits tilted to the line of sight. Units are
+    // planet radii. One light source stays fixed in the upper right.
+    const moons=world.querySelectorAll('.small-world');
+    const paths=[[2.41,.335,-.145,3.985,.34],[2.57,.304,.019,.88,.225],[2.76,.239,-.248,2.4,.162]];
+    return paths.map(([r,slope,angle,phase,diam],i)=>{
+      const frames=[],n=112;
+      const c=Math.cos(angle),s=Math.sin(angle);
+      for(let j=0;j<=n;j++){
+        const t=phase+j*2*Math.PI/n;
+        const x=r*Math.cos(t),y=r*slope*Math.sin(t);
+        const z=r*Math.sqrt(1-slope*slope)*Math.sin(t);
+        const scale=1/(1-z*.046);
+        const dx=(c*x-s*y)*scale,dy=(s*x+c*y)*scale;
+        // A body's own diameter is the translation unit, so a resize
+        // does not change the phase of a moon in mid-transit.
+        frames.push({
+          transform:'translate3d('+(100*dx/diam-50).toFixed(3)+'%,'+(100*dy/diam-50).toFixed(3)+'%,0) scale('+scale.toFixed(5)+')',
+          opacity:Math.max(0,Math.min(1,(2.50-Math.abs(dx))/.26)),
+          zIndex:z>0?7+i:i
+        });
+      }
+      const m=moons[i];
+      m.style.width=100*diam/5.05+'%';
+      m.style.transform=frames[0].transform;
+      m.style.zIndex=frames[0].zIndex;
+      return m.animate(frames,{duration:23100*(r/2.41)**1.5,iterations:Infinity,easing:'linear'});
+    });
+  }
+  const scenes=new Map([[sky,{init:stars}],[world,{init:satellites}]]);
+  function update(){
+    for(const [target,slot] of scenes){
+      const play=slot.inView&&!document.hidden&&!reduced.matches;
+      if(play&&!slot.animations)slot.animations=slot.init();
+      if(play===slot.active)continue;
+      slot.active=play;
+      target.closest('section').classList.toggle('passage-active',!!play);
+      for(const a of slot.animations||[]){
+        if(play)a.play();
+        else {a.pause();if(reduced.matches)a.currentTime=0}
+      }
+    }
+  }
+  const observer=new IntersectionObserver(events=>{
+    for(const event of events){
+      const state=scenes.get(event.target);
+      state.inView=event.isIntersecting&&event.intersectionRatio>=(state.inView ? .01 : .23);
+    }
+    update();
+  },{threshold:[0,.01,.23]});
+  sky.classList.add('survey');
+  for(const target of scenes.keys())observer.observe(target);
+  reduced.addEventListener?.('change',update);
+  document.addEventListener('visibilitychange',update);
+})();
+
   function show(el){
     for(const im of el.querySelectorAll('img[data-scene]')){
       im.src=im.dataset.scene==='station'?original.currentSrc||original.src:im.dataset.scene;
