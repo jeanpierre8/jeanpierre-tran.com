@@ -1,7 +1,8 @@
 /* One locale for the URL, page content and inter-page links. */
 (() => {
-  const button = document.getElementById('language');
-  if (!button) return;
+  const picker = document.getElementById('language');
+  if (!picker) return;
+  const choices = picker.querySelectorAll('button[data-lang]');
   const detail = document.body.classList.contains('detail-page');
   const nav = document.querySelector('nav');
   const links = document.querySelectorAll('a[data-page], a[data-home], a[data-journey], a[data-projects], a[data-detail-link]');
@@ -17,14 +18,16 @@
     return lang === 'en' || lang === 'fr' ? lang : fallback;
   }
 
-  function render(lang) {
+  function render(lang, interactive = false) {
     const en = lang === 'en';
     document.documentElement.lang = lang;
     try { localStorage.setItem('portfolio-language', lang) } catch {}
     document.querySelectorAll('[data-fr][data-en]').forEach(el => { el.innerHTML = el.dataset[lang] });
     if (detail) document.title = en ? document.body.dataset.titleEn : document.body.dataset.titleFr;
-    button.innerHTML = en ? 'EN <span>/ FR</span>' : 'FR <span>/ EN</span>';
-    button.setAttribute('aria-label', en ? 'EN / FR — Passer en français' : 'FR / EN — Switch to English');
+    picker.setAttribute('aria-label', en ? 'Language' : 'Langue');
+    for (const choice of choices) {
+      choice.setAttribute('aria-pressed', String(choice.dataset.lang === lang));
+    }
     nav.setAttribute('aria-label', detail
       ? (en ? 'Page navigation' : 'Navigation des pages')
       : (en ? 'Main navigation' : 'Navigation principale'));
@@ -34,19 +37,22 @@
       params.set('lang', lang);
       link.href = path + '?' + params + link.hash;
     }
-    document.dispatchEvent(new Event('portfolio:languagechange'));
+    document.dispatchEvent(new CustomEvent('portfolio:languagechange', { detail: { interactive } }));
   }
   function restore() {
     const lang = fromLocation();
     if (lang !== document.documentElement.lang) render(lang);
   }
-  button.addEventListener('click', () => {
-    const lang = document.documentElement.lang === 'en' ? 'fr' : 'en';
-    const url = new URL(location.href);
-    url.searchParams.set('lang', lang);
-    try { history.replaceState(history.state, '', url) } catch {}
-    render(lang);
-  });
+  for (const choice of choices) {
+    choice.addEventListener('click', () => {
+      const lang = choice.dataset.lang;
+      if (lang === document.documentElement.lang) return;
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      try { history.replaceState(history.state, '', url) } catch {}
+      render(lang, true);
+    });
+  }
   window.addEventListener('popstate', restore);
   window.addEventListener('pageshow', restore);
   render(fromLocation());

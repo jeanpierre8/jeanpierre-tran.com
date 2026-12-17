@@ -16,7 +16,6 @@ html{scroll-padding-top:94px}
    content:"";position:absolute;bottom:2px;left:calc(50% - 13px);width:26px;height:2px;
    background:#aef7ff;box-shadow:0 0 6px #68eaff9c,0 0 15px #35e0fb66
 }
-.detail-header .detail-lang{border-radius:11px;white-space:nowrap;min-height:36px}
 .detail-page .detail-back{min-height:44px}
 .detail-header:after{
    content:"";position:absolute;bottom:-1px;left:20px;right:20px;height:2px;
@@ -28,11 +27,15 @@ html{scroll-padding-top:94px}
    .detail-page .detail-header{inset:9px 3% auto;height:56px;padding:0 10px 0 18px;border-radius:17px;gap:7px}
    .detail-page{padding-top:72px}
    .detail-header .detail-nav{gap:12px}
-   .detail-header .detail-lang{padding:9px 8px;min-height:44px}
    .detail-page .detail-top{padding-top:22px}
 }
 @media(max-width:480px){
    .detail-header nav .detail-home{display:none}
+}
+@media(max-width:350px){
+   .detail-page .detail-header{padding-inline:12px 7px}
+   .detail-header .logo{gap:8px}
+   .detail-header .detail-nav{gap:6px}
 }
 
 /* Keep the original JP wordmark and its exact footprint. Decorative paths

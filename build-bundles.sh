@@ -42,6 +42,7 @@ for page in detail media; do
   append_module "assets/$page.js" orbital/details.js
 done
 for page in home detail media; do
-  append_module "assets/$page.css" orbital/page-entry.css
+  append_module "assets/$page.css" orbital/page-entry.css orbital/language-orbit.css
+  append_module "assets/$page.js" orbital/language-orbit.js
 done
 echo "Bundles régénérés dans assets/."

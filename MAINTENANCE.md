@@ -42,6 +42,8 @@ for w in (480, 800, 960, 1200):
 
 `language.js` lit d’abord `?lang=fr` ou `?lang=en`, puis la préférence mémorisée dans `localStorage` (`portfolio-language`, français par défaut). Les liens entre pages transmettent explicitement la langue de l’onglet. Précédent et Suivant rétablissent la langue de la page. Les composants interactifs écoutent `portfolio:languagechange` pour traduire leurs libellés.
 
+Les deux boutons FR et EN gardent leur position et une zone tactile d’au moins 44 × 44 px. Les fichiers `orbital/language-orbit.js` et `orbital/language-orbit.css` animent l’étoile lors d’un changement manuel de langue. Tester un aller-retour rapide, le retour arrière du navigateur et la réduction des animations.
+
 ## Vérifications sur mobile
 
 Les styles et les interactions des trois cartes (`orbital/skill-cards.css` et `orbital/skill-cards.js`) font partie des fichiers initiaux de l’accueil. Les effets de `orbital/panorama.*` peuvent se charger plus tard. Tester le premier appui sur le signal de la carte 03 dès l’arrivée dans la section Compétences, puis après défilement, en portrait et en paysage.
