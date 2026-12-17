@@ -1,0 +1,6 @@
+/* Fade the live content. A full-page view transition can intercept a quick
+   tap on the return link, even when its overlay ignores pointer events. */
+@media (prefers-reduced-motion: no-preference) {
+    main {animation: voy-enter .25s ease-out}
+    @keyframes voy-enter {from {opacity: .45} to {opacity: 1}}
+}

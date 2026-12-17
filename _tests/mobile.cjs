@@ -36,9 +36,9 @@ function openPage(t, path, width = 360) {
 test('La transition de page laisse passer les appuis dès son début', () => {
   for (const name of ['detail', 'media', 'home']) {
     const css = read('assets/' + name + '.css');
-    if (css.includes('@view-transition')) {
-      assert.ok(/::view-transition\s*\{\s*pointer-events:\s*none/.test(css), name);
-    }
+    // Chrome can target the root of a captured page even with pointer-events:none.
+    assert.ok(!/@view-transition\s*\{[^}]*navigation:\s*auto/.test(css), name);
+    assert.ok(/main\s*\{\s*animation:\s*voy-enter/.test(css), name);
   }
 });
 

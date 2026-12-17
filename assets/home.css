@@ -518,16 +518,6 @@ html {scroll-padding-top:96px}
     .nav .nav-contact {transition:none}
 }
 
-/* voyage-pages */
-@media(prefers-reduced-motion:no-preference) {
-    @view-transition {navigation:auto}
-    /* A quick tap must reach the new page through the fading snapshot. */
-    ::view-transition {pointer-events:none}
-    ::view-transition-old(root) {animation-duration:.2s}
-    ::view-transition-new(root) {animation:voy-enter .25s ease-out both}
-    @keyframes voy-enter {from {opacity:0;transform:translateY(6px)}}
-}
-
 /* Stars retain their original positions and links when motion is disabled. */
 .sky-map .tracing,.sky-map .nova,.sky-map .starlight{display:none}
 .sky-map .tracing path,.sky-map .starlight{vector-effect:none;stroke-linecap:round}
@@ -735,4 +725,11 @@ html {scroll-padding-top:96px}
   0%{opacity:0;stroke-dashoffset:var(--lead,20)}
   12%,85%{opacity:1}
   100%{opacity:0;stroke-dashoffset:-100}
+}
+
+/* Fade the live content. A full-page view transition can intercept a quick
+   tap on the return link, even when its overlay ignores pointer events. */
+@media (prefers-reduced-motion: no-preference) {
+    main {animation: voy-enter .25s ease-out}
+    @keyframes voy-enter {from {opacity: .45} to {opacity: 1}}
 }
