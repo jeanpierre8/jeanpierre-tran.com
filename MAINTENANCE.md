@@ -54,7 +54,7 @@ npm install --prefix "$deps" --no-save --no-package-lock --ignore-scripts jsdom@
 NODE_PATH="$deps/node_modules" node --test _tests/mobile.cjs
 ```
 
-Les tests simulent les événements. Vérifier aussi le rendu dans un navigateur à 360 × 694 et à 844 × 390. Contrôler que le badge IVC laisse « ADB / CAN » lisible, que le retour au parcours réagit sur toute sa hauteur et que le tracé lumineux atteint chaque carte visible.
+Les tests simulent les événements. Vérifier aussi le rendu dans un navigateur à 360 × 694 et à 844 × 390. Contrôler que le badge IVC laisse « ADB / CAN » lisible, que le retour au parcours réagit sur toute sa hauteur et que le tracé lumineux atteint chaque carte visible. Tester aussi le retour dès l’apparition du lien, pendant le fondu entre deux pages.
 
 ## SEO
 

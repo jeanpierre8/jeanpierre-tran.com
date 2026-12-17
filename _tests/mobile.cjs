@@ -33,6 +33,15 @@ function openPage(t, path, width = 360) {
   return { w, d, $: query => d.querySelector(query) };
 }
 
+test('La transition de page laisse passer les appuis dès son début', () => {
+  for (const name of ['detail', 'media', 'home']) {
+    const css = read('assets/' + name + '.css');
+    if (css.includes('@view-transition')) {
+      assert.ok(/::view-transition\s*\{\s*pointer-events:\s*none/.test(css), name);
+    }
+  }
+});
+
 test('Le logo ferme le menu et rétablit le bouton', t => {
   const { $ } = openPage(t, 'index.html#parcours');
   const toggle = $('.mobile-menu-toggle'), menu = $('#mobile-site-menu');
