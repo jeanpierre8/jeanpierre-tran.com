@@ -257,6 +257,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #a0d8dc;outline-offset:4p
 .hs-orbit i{top:46%;left:0;width:4px;height:4px;background:#e9ffff;box-shadow:0 0 9px 2px #9aeeee}
 .hs-orbit i:last-child{left:auto;right:18%;top:4%;width:3px;height:3px}
 .hs-line{position:absolute;left:10%;right:10%;bottom:9%;height:1px;background:linear-gradient(90deg,transparent,#a4e8e8,transparent);transform:scaleX(.45);transition:transform .5s ease;opacity:.65}
+.hs-card .hs-line{bottom:11px}
 .hs-active>.hs-layer .hs-line{transform:scaleX(1)}
 .hs-project,.hs-signal{z-index:3}
 .hs-signal .hs-orbit{width:82%;height:62%;top:50%;border-color:#a3e1e34d}
