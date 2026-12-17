@@ -40,7 +40,21 @@ for w in (480, 800, 960, 1200):
 
 ## Langue
 
-FR/EN via attributs `data-fr`/`data-en`, choix persisté dans `localStorage` (`portfolio-language`), paramètre URL `?lang=en` prioritaire. Les liens entre pages propagent `?lang=en`.
+`language.js` lit d’abord `?lang=fr` ou `?lang=en`, puis la préférence mémorisée dans `localStorage` (`portfolio-language`, français par défaut). Les liens entre pages transmettent explicitement la langue de l’onglet. Précédent et Suivant rétablissent la langue de la page. Les composants interactifs écoutent `portfolio:languagechange` pour traduire leurs libellés.
+
+## Vérifications sur mobile
+
+Les styles et les interactions des trois cartes (`orbital/skill-cards.css` et `orbital/skill-cards.js`) font partie des fichiers initiaux de l’accueil. Les effets de `orbital/panorama.*` peuvent se charger plus tard. Tester le premier appui sur le signal de la carte 03 dès l’arrivée dans la section Compétences, puis après défilement, en portrait et en paysage.
+
+Après reconstruction, lancer ces tests depuis la racine du dépôt avec Node.js 24 et une installation temporaire de jsdom.
+
+```sh
+deps=$(mktemp -d)
+npm install --prefix "$deps" --no-save --no-package-lock --ignore-scripts jsdom@31.3.0
+NODE_PATH="$deps/node_modules" node --test _tests/mobile.cjs
+```
+
+Les tests simulent les événements. Vérifier aussi le rendu dans un navigateur à 360 × 694 et à 844 × 390. Contrôler que le badge IVC laisse « ADB / CAN » lisible, que le retour au parcours réagit sur toute sa hauteur et que le tracé lumineux atteint chaque carte visible.
 
 ## SEO
 

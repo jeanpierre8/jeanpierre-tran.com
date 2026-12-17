@@ -200,7 +200,7 @@
     rig.setAttribute('aria-valuetext','0°');
     rig.tabIndex=0;
     name();
-    document.getElementById('language')?.addEventListener('click',name);
+    document.addEventListener('portfolio:languagechange',name);
     function size() {
         const w=Math.min(1550,Math.ceil(rig.clientWidth*Math.min(devicePixelRatio,2.4)*1.28));
         if(w && pane.width!==w){

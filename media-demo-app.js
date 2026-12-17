@@ -188,7 +188,13 @@
     const kicker = make('span','mi-detail-kind',typeText(file,t));
     const close = make('button','mi-detail-close','×');
     close.type = 'button'; close.setAttribute('aria-label',t.close);
-    close.addEventListener('click',()=>{state.selected=null;renderDetail();showSelected();const button=results.querySelector(`.mi-file[data-id="${file.id}"]`);button?.focus()});
+    close.addEventListener('click',()=>{
+      state.selected = null;
+      // Apply note edits to the search once typing has finished.
+      render();
+      const button = results.querySelector(`.mi-file[data-id="${file.id}"]`);
+      (button ?? search).focus();
+    });
     head.append(kicker,close);
     const title = make('h3','mi-detail-title',file.name);
     const path = make('p','mi-detail-path',`${t.path} · ${t.drives[file.drive]} / Media / ${file.name}`);
@@ -325,7 +331,7 @@
   drive.addEventListener('change',render);
   scan.addEventListener('click',()=>{state.notice='scanned';setNotice()});
   exportButton.addEventListener('click',()=>{state.notice='exported';setNotice()});
-  document.getElementById('language')?.addEventListener('click',render);
+  document.addEventListener('portfolio:languagechange',render);
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden && runningAiId !== null) {
       stopAiRun(true);

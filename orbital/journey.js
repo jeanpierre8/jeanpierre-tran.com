@@ -16,8 +16,8 @@
     removeEventListener('scroll',panorama);
     reduced.removeEventListener?.('change',panorama);
     const css=document.createElement('link'), effects=document.createElement('script');
-    css.rel='stylesheet';css.href='orbital/panorama.css?v=1';
-    effects.src='orbital/panorama.js?v=3';
+    css.rel='stylesheet';css.href='orbital/panorama.css?v=2';
+    effects.src='orbital/panorama.js?v=4';
     document.head.append(css,effects);
   }
   addEventListener('scroll',panorama,{passive:true});
@@ -357,7 +357,7 @@
   addEventListener('resize',measure);
   addEventListener('pageshow',measure);
   addEventListener('scroll',schedule,{passive:true});
-  document.querySelector('#language').addEventListener('click',measure);
+  document.addEventListener('portfolio:languagechange',measure);
   reduced.addEventListener?.('change',measure);
   measure();
   }
@@ -423,7 +423,7 @@
     addEventListener('scroll',schedule,{passive:true});
     addEventListener('resize',measure);
     addEventListener('pageshow',measure);
-    bar.querySelector('#language')?.addEventListener('click',measure);
+    document.addEventListener('portfolio:languagechange',measure);
     if('ResizeObserver' in window){
         const sizes=new ResizeObserver(measure);
         sizes.observe(menu);

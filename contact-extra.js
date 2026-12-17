@@ -22,6 +22,6 @@
   catch{lastStatus='failure'}
   render();
  });
- document.querySelector('#language')?.addEventListener('click',render);
+ document.addEventListener('portfolio:languagechange',render);
  render();
 })();

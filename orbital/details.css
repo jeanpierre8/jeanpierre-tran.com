@@ -17,6 +17,7 @@ html{scroll-padding-top:94px}
    background:#aef7ff;box-shadow:0 0 6px #68eaff9c,0 0 15px #35e0fb66
 }
 .detail-header .detail-lang{border-radius:11px;white-space:nowrap;min-height:36px}
+.detail-page .detail-back{min-height:44px}
 .detail-header:after{
    content:"";position:absolute;bottom:-1px;left:20px;right:20px;height:2px;
    background:linear-gradient(90deg,#3a84cc,#56cfeb 78%,#b5fffc);
@@ -28,7 +29,6 @@ html{scroll-padding-top:94px}
    .detail-page{padding-top:72px}
    .detail-header .detail-nav{gap:12px}
    .detail-header .detail-lang{padding:9px 8px;min-height:44px}
-   .detail-page .detail-back{min-height:44px}
    .detail-page .detail-top{padding-top:22px}
 }
 @media(max-width:480px){
