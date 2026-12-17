@@ -17,7 +17,7 @@
     reduced.removeEventListener?.('change',panorama);
     const css=document.createElement('link'), effects=document.createElement('script');
     css.rel='stylesheet';css.href='orbital/panorama.css?v=1';
-    effects.src='orbital/panorama.js?v=1';
+    effects.src='orbital/panorama.js?v=2';
     document.head.append(css,effects);
   }
   addEventListener('scroll',panorama,{passive:true});

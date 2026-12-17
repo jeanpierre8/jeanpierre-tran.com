@@ -30,7 +30,12 @@
     clear();
     selected=card;
     card.classList.add('starlit');
-    const arrive=spot.top<0||ty-y>480?0:600;
+    const stacked=innerWidth<=800;
+    const fromEdge=stacked&&spot.top<0;
+    const side=stacked&&(i>0||fromEdge);
+    const arrive=stacked||(spot.top>=0&&ty-y<=480)?600:0;
+    // Keep the impact in view when the top of a card is behind the fixed menu.
+    const hit=fromEdge?Math.min(to.height-20,Math.max(51,90-to.top)):51;
     function glow(el,delay){
       flights.push(el.animate([{opacity:0,transform:'scale(.33)'},{opacity:1,transform:'scale(1.3)',offset:.28},{opacity:0,transform:'scale(.55)'}],
         {duration:560,delay,easing:'ease-out'}));
@@ -45,10 +50,16 @@
       // Curves slip below the description, reaching the rim of each card.
       const bend=ty-Math.min(37,(ty-y)*.34);
       let d='M'+x+' '+y+' C'+x+' '+bend+' '+tx+' '+bend+' '+tx+' '+ty;
-      if(i===0&&innerWidth>800)d='M'+x+' '+y+' C'+x+' '+(bend+14)+' '+(x-12)+' '+bend+' '+(x-94)+' '+bend+' S'+tx+' '+(bend-3)+' '+tx+' '+ty;
-      if(innerWidth<=800&&i>0){
+      if(i===0&&!stacked)d='M'+x+' '+y+' C'+x+' '+(bend+14)+' '+(x-12)+' '+bend+' '+(x-94)+' '+bend+' S'+tx+' '+(bend-3)+' '+tx+' '+ty;
+      if(side){
         const edge=box.width-10;
-        d='M'+x+' '+y+' Q'+edge+' '+y+' '+edge+' '+(y+48)+' V'+(ty+32)+' Q'+edge+' '+(ty+51)+' '+(to.right-box.left)+' '+(ty+51);
+        const end=ty+hit;
+        // On stacked cards the constellation can be a full screen away.
+        // Enter along the visible gutter, coming from below for high cards.
+        const up=fromEdge&&to.top+hit<innerHeight/3;
+        const start=(up?Math.min(innerHeight,to.bottom):0)-box.top;
+        const lead=fromEdge ? `M${edge} ${start}` : `M${x} ${y} Q${edge} ${y} ${edge} ${y+48}`;
+        d=lead+` V${end+(up?19:-19)} Q${edge} ${end} ${to.right-box.left} ${end}`;
       }
       for(const width of [6,1.6,4]){
         const stroke=document.createElementNS(trail.namespaceURI,'path');
@@ -61,7 +72,7 @@
     const land=document.createElement('span');
     land.className='signal-hit';land.setAttribute('aria-hidden','true');
     land.style.left=(i===0?73:55)+'%';
-    if(innerWidth<=800&&i>0&&arrive){land.style.left='100%';land.style.top='51px'}
+    if(side){land.style.left='100%';land.style.top=hit+'px'}
     card.append(land);
     const flash=land.animate([{opacity:0,transform:'scale(.1)'},{opacity:1,transform:'scale(.78)',offset:.26},{opacity:0,transform:'scale(1.2)'}],
       {duration:700,delay:arrive,easing:'ease-out'});
