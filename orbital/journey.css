@@ -206,7 +206,9 @@ html {scroll-padding-top:96px}
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
     z-index:30;
 }
-.nav .logo {min-height:44px}
+.nav .logo {min-height:44px;white-space:nowrap;flex-shrink:0}
+/* Reserve space for the longer French labels so the language buttons stay put. */
+.nav .nav-contact {min-width:110px;text-align:center;justify-content:center}
 .nav .nav-contact,.nav .mobile-menu-toggle {
     border:1px solid #b2ecf659;border-radius:12px;background:#a4ecff0b;
     color:#e4faff;white-space:nowrap;line-height:1.2;
@@ -240,7 +242,7 @@ html {scroll-padding-top:96px}
 }
 @media(min-width:1081px) {
     .nav nav:not(.mobile-site-menu) {font-size:14px}
-    .nav .nav-contact {font-size:12px}
+    .nav .nav-contact {font-size:12px;min-width:128px}
 }
 @media(min-width:801px) and (max-width:1080px) {
     .nav {left:2%;right:2%;padding:0 16px}
@@ -251,6 +253,8 @@ html {scroll-padding-top:96px}
     html {scroll-padding-top:76px}
     .nav {inset:9px 3% auto;height:56px;padding:0 9px 0 18px;border-radius:17px}
     .nav-end {gap:8px}
+    .nav .nav-contact {min-width:106px;padding-inline:8px}
+    .nav .nav-end .mobile-menu-toggle {min-width:84px}
     .nav .mobile-site-menu:not([hidden]) {
         right:0;width:min(300px,100%);border-radius:16px;
         max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px);
@@ -265,16 +269,16 @@ html {scroll-padding-top:96px}
     .nav .mobile-site-menu a:focus-visible {outline-offset:-1px}
     .nav .voy-progress {left:16px;right:16px}
 }
-@media(min-width:391px) and (max-width:460px) {
+@media(min-width:391px) and (max-width:480px) {
     .nav .nav-end {gap:3px}
-    .nav .nav-contact {padding-inline:7px}
-    .nav .nav-end .mobile-menu-toggle {padding-inline:6px}
+    .nav .nav-contact {min-width:100px;padding-inline:6px}
+    .nav .nav-end .mobile-menu-toggle {min-width:76px;padding-inline:6px}
 }
 /* The contact shortcut comes back at 391px. Leave room for "Fermer". */
-@media(min-width:391px) and (max-width:430px) {
+@media(min-width:391px) and (max-width:450px) {
     .nav {padding-inline:12px 7px}
     .nav .logo {gap:8px}
-    .nav .nav-contact {padding-inline:5px}
+    .nav .nav-contact {min-width:88px;font-size:10px;padding-inline:4px}
     .nav .mobile-menu-icon {display:none}
     .nav .nav-end .mobile-menu-toggle {min-width:54px}
 }
@@ -282,7 +286,7 @@ html {scroll-padding-top:96px}
     .nav {padding-left:14px}
     .nav .logo {gap:8px}
     .nav .nav-end {gap:3px}
-    .nav .nav-end .mobile-menu-toggle {padding-inline:7px}
+    .nav .nav-end .mobile-menu-toggle {min-width:75px;padding-inline:6px;gap:6px}
 }
 @media(prefers-reduced-motion:no-preference) {
     .voy-point {transition:transform .32s cubic-bezier(.22,.85,.25,1)}
