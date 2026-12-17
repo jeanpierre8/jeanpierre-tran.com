@@ -11,7 +11,9 @@
  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
  menu.addEventListener('click',event=>{if(event.target.closest('a'))setOpen(false)});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!menu.hidden){event.preventDefault();setOpen(false,true)}});
- document.addEventListener('pointerdown',event=>{if(!menu.hidden&&!header.contains(event.target))setOpen(false)});
+ function closeOutside(event){if(!menu.hidden&&!header.contains(event.target))setOpen(false)}
+ document.addEventListener('pointerdown',closeOutside);
+ document.addEventListener('focusin',closeOutside);
  narrow.addEventListener?.('change',()=>{if(!narrow.matches&&!menu.hidden)setOpen(false)});
  function syncLanguage(){const en=document.documentElement.lang==='en';try{localStorage.setItem('portfolio-language',en?'en':'fr')}catch(_){}document.querySelectorAll('.timeline-detail-link[data-page]').forEach(a=>{a.href=a.dataset.page+(en?'?lang=en':'')});labels()}
  lang?.addEventListener('click',()=>{syncLanguage();try{const url=new URL(location.href);url.searchParams.set('lang',document.documentElement.lang==='en'?'en':'fr');history.replaceState(history.state,'',url)}catch(_){}});

@@ -1,7 +1,7 @@
 /* Media Indexer: an isolated, illustrative desktop workspace. */
 .mi-demo-shell{
   --mi-bg:#0d0e14;--mi-surface:#13141d;--mi-raised:#1a1b27;--mi-border:#2e2f45;
-  --mi-violet:#a497ff;--mi-violet-strong:#7c6af7;--mi-green:#5dd6b5;--mi-text:#f0f0f7;--mi-muted:#a7a8bf;
+  --mi-violet:#a497ff;--mi-violet-strong:#6d5be9;--mi-green:#5dd6b5;--mi-text:#f0f0f7;--mi-muted:#a7a8bf;
   margin-top:42px;overflow:hidden;border:1px solid #a9c7d43b;border-radius:14px;
   background:var(--mi-bg);color:var(--mi-text);font:13px/1.45 Inter,system-ui,sans-serif;
   box-shadow:0 24px 70px #0006;
@@ -29,7 +29,7 @@
 .mi-side-action{min-height:36px;padding:8px 11px;border:1px solid var(--mi-border);border-radius:8px;background:transparent;color:#babbd0;font-weight:700;font-size:12px;text-align:center}
 .mi-side-action:hover{background:var(--mi-raised);color:var(--mi-text)}
 .mi-side-action.mi-scan,.mi-scan{border-color:var(--mi-violet-strong);background:var(--mi-violet-strong);color:#fff}
-.mi-side-action.mi-scan:hover,.mi-scan:hover{background:#6d5be9}
+.mi-side-action.mi-scan:hover,.mi-scan:hover{background:#5e4bd5}
 .mi-main{display:flex;flex-direction:column;min-width:0;background:var(--mi-bg)}
 .mi-topbar{display:flex;align-items:center;gap:12px;min-height:61px;padding:10px 18px;border-bottom:1px solid var(--mi-border);background:var(--mi-surface)}
 .mi-search-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:0 10px;border:1px solid var(--mi-border);border-radius:8px;background:var(--mi-raised);color:var(--mi-muted)}
@@ -126,7 +126,7 @@
 .mi-ai-panel>.mi-ai-label{color:#d8d1ff;font-size:11px}
 .mi-ai-hint{margin:0 0 12px;color:#c1bfd2;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
 .mi-ai-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:10px 12px;border:1px solid #9585ff;border-radius:8px;background:var(--mi-violet-strong);color:#fff;font-weight:700;text-align:center;transition:background-color .16s,border-color .16s}
-.mi-ai-button:hover{background:#6d5be9;border-color:#c3b8ff}
+.mi-ai-button:hover{background:#5e4bd5;border-color:#c3b8ff}
 .mi-ai-button:active{background:#5749c0;transition:none}
 .mi-ai-button:focus-visible{outline:3px solid #d5caff;outline-offset:2px}
 .mi-ai-output{margin-top:13px;padding:12px;border:1px solid #5dd6b545;border-radius:8px;background:#101f24;color:#e1f3ee}

@@ -27,8 +27,8 @@
     { id:'summary', name:'inventaire-exemple.txt', type:'other', drive:'archive', tags:{fr:['Notes'],en:['Notes']}, quality:'—', size:'12 Ko', date:'2025-08-18', favorite:false }
   ];
   const copy = {
-    fr:{ search:'Ctrl+F · Rechercher…', all:'Tous les disques', drives:{archive:'Archives',studio:'Studio'}, types:{image:'Image',video:'Vidéo',pdf:'PDF',music:'Musique',other:'Autre'}, columns:['Fichier','Type','Série / Ép.','Disque','Tags','Qualité','Taille','Date'], one:'fichier', many:'fichiers', empty:'Aucun fichier fictif ne correspond à cette sélection.', clear:'Effacer les filtres', promptTitle:'Sélectionnez un fichier', prompt:'Choisissez une ligne pour voir sa fiche.', close:'Fermer la fiche', details:'Infos', tags:'Tags personnels', note:'Note personnelle', notePlaceholder:'Écrivez une note fictive…', addFavorite:'☆ Ajouter aux favoris', removeFavorite:'★ Retirer des favoris', simulated:'Données fictives · Démonstration', scanned:'Simulation : aucun disque n’est analysé.', exported:'Simulation : aucun fichier n’est exporté.', path:'Chemin fictif', countLabel:'éléments' },
-    en:{ search:'Ctrl+F · Search…', all:'All drives', drives:{archive:'Archive',studio:'Studio'}, types:{image:'Image',video:'Video',pdf:'PDF',music:'Music',other:'Other'}, columns:['File','Type','Series / Ep.','Drive','Tags','Quality','Size','Date'], one:'file', many:'files', empty:'No sample files match this selection.', clear:'Clear filters', promptTitle:'Select a file', prompt:'Choose a row to see its details.', close:'Close details', details:'Info', tags:'Personal tags', note:'Personal note', notePlaceholder:'Write a sample note…', addFavorite:'☆ Add to favorites', removeFavorite:'★ Remove from favorites', simulated:'Fictional data · Demonstration', scanned:'Simulation: no drive is scanned.', exported:'Simulation: no file is exported.', path:'Sample path', countLabel:'items' }
+    fr:{ search:'Rechercher…', all:'Tous les disques', drives:{archive:'Archives',studio:'Studio'}, types:{image:'Image',video:'Vidéo',pdf:'PDF',music:'Musique',other:'Autre'}, columns:['Fichier','Type','Série / Ép.','Disque','Tags','Qualité','Taille','Date'], one:'fichier', many:'fichiers', empty:'Aucun fichier fictif ne correspond à cette sélection.', clear:'Effacer les filtres', promptTitle:'Sélectionnez un fichier', prompt:'Choisissez une ligne pour voir sa fiche.', close:'Fermer la fiche', details:'Infos', tags:'Tags personnels', note:'Note personnelle', notePlaceholder:'Écrivez une note fictive…', addFavorite:'☆ Ajouter aux favoris', removeFavorite:'★ Retirer des favoris', simulated:'Données fictives · Démonstration', scanned:'Simulation : aucun disque n’est analysé.', exported:'Simulation : aucun fichier n’est exporté.', path:'Chemin fictif', countLabel:'éléments' },
+    en:{ search:'Search…', all:'All drives', drives:{archive:'Archive',studio:'Studio'}, types:{image:'Image',video:'Video',pdf:'PDF',music:'Music',other:'Other'}, columns:['File','Type','Series / Ep.','Drive','Tags','Quality','Size','Date'], one:'file', many:'files', empty:'No sample files match this selection.', clear:'Clear filters', promptTitle:'Select a file', prompt:'Choose a row to see its details.', close:'Close details', details:'Info', tags:'Personal tags', note:'Personal note', notePlaceholder:'Write a sample note…', addFavorite:'☆ Add to favorites', removeFavorite:'★ Remove from favorites', simulated:'Fictional data · Demonstration', scanned:'Simulation: no drive is scanned.', exported:'Simulation: no file is exported.', path:'Sample path', countLabel:'items' }
   };
   // These are hand-written examples, not output from an AI model.
   const aiExamples = {
@@ -112,7 +112,7 @@
   const names = ['name','type','series','drive','tags','quality','size','date'];
   const state = { view:'all', selected:null, notice:null };
   const lang = () => document.documentElement.lang === 'en' ? 'en' : 'fr';
-  const clean = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const clean = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/’/g,"'").toLowerCase().trim();
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -130,10 +130,25 @@
     if (view === 'others') return file.type === 'other';
     return true;
   };
+  function searchText(file) {
+    // Keep both translations searchable, even after folding a completed example.
+    const fields = [file.name, file.series, file.note];
+    const completed = aiStates.get(file.id)?.phase === 3;
+    for (const language of ['fr','en']) {
+      const t = copy[language];
+      fields.push(t.types[file.type], t.drives[file.drive], ...file.tags[language]);
+      if (completed) {
+        const example = aiExamples[file.id][language];
+        fields.push(example.title, example.summary, ...example.tags);
+      }
+    }
+    return clean(fields.join(' '));
+  }
   function visibleFiles() {
     const query = clean(search.value);
-    // Keep searches stable when the visitor switches language; notes remain in memory only.
-    const items = files.filter(file => inView(file,state.view) && (drive.value === 'all' || file.drive === drive.value) && (!query || clean([file.name,copy.fr.types[file.type],copy.en.types[file.type],copy.fr.drives[file.drive],copy.en.drives[file.drive],file.series || '',file.note || '',...file.tags.fr,...file.tags.en].join(' ')).includes(query)));
+    const items = files.filter(file => inView(file,state.view) &&
+      (drive.value === 'all' || file.drive === drive.value) &&
+      (!query || searchText(file).includes(query)));
     return state.view === 'recent' ? items.slice().sort((a,b)=>b.date.localeCompare(a.date)) : items;
   }
   function setNotice() {

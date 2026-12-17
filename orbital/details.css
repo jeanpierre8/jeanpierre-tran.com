@@ -27,7 +27,9 @@ html{scroll-padding-top:94px}
    .detail-page .detail-header{inset:9px 3% auto;height:56px;padding:0 10px 0 18px;border-radius:17px;gap:7px}
    .detail-page{padding-top:72px}
    .detail-header .detail-nav{gap:12px}
-   .detail-header .detail-lang{padding:9px 8px}
+   .detail-header .detail-lang{padding:9px 8px;min-height:44px}
+   .detail-page .detail-back{min-height:44px}
+   .detail-page .detail-top{padding-top:22px}
 }
 @media(max-width:480px){
    .detail-header nav .detail-home{display:none}

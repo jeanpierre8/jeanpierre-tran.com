@@ -9,6 +9,7 @@
   field.className='cosmic-continuity';field.setAttribute('aria-hidden','true');
   const canvas=document.createElement('canvas');field.append(canvas);document.body.prepend(field);
   const ctx=canvas.getContext('2d');
+  if(!ctx){field.remove();return}
   const sections=[...document.querySelectorAll('main > .hero, main > .section, main > .closing')];
   const lights=[[75,35,12,78],[62,42,18,74],[23,42,85,70],[74,50,12,75],[40,30,80,78],[55,72,20,35]];
   let width=0,height=0,frame=0,singleLightApplied=false;
