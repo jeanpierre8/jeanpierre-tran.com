@@ -16,7 +16,8 @@ Mis en place le 18/11/2026 (review + PR `review-impl-t_b7321755`).
 2. Régénérer les bundles : `./build-bundles.sh`
 3. Bumper le cache-busting dans les HTML : `assets/home.css?v=1` → `?v=2` (idem JS).
 4. Vérifier sur mobile et ordinateur avec `python3 -m http.server 8000`. Tester le glisser-déposer, le changement de langue, la navigation et la fin de page avec et sans réduction des animations.
-5. Commit + push sur `main` → GitHub Pages redéploie automatiquement.
+5. À 360 px de large, ouvrir « Projets scolaires » depuis le parcours. Appuyer sur le texte « Retour au parcours » et vérifier que la section `#parcours` apparaît sous le menu. Refaire le trajet avec la flèche, puis en anglais. Un décor peut intercepter les appuis même si le lien fonctionne au clavier.
+6. Commit + push sur `main` → GitHub Pages redéploie automatiquement.
 
 Ne jamais éditer directement `assets/*.css|js` : ils sont écrasés par le build.
 
